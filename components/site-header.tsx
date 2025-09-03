@@ -12,10 +12,10 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 md:gap-4 md:py-3.5">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 md:gap-6 md:py-3.5">
         {/* Brand */}
-        <div className="flex min-w-0 items-center gap-2">
-          <Link href="/" className="shrink-0 text-xl font-semibold tracking-tight">
+        <div className="flex min-w-0 items-center">
+          <Link href="/" className="shrink-0 text-xl font-semibold tracking-tight whitespace-nowrap mr-4">
             PartyVilla
             <span className="sr-only">Home</span>
           </Link>
