@@ -2,75 +2,8 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ProductCard } from "@/components/product-card"
 import { ProductGallery } from "@/components/product-gallery"
-import { Button } from "@/components/ui/button"
-import { useCart } from "@/hooks/use-cart"
+import { AddToCartClient } from "@/components/add-to-cart-client"
 import { CATEGORIES, getProductById, filterProductsByCategory } from "@/lib/mock-data"
-import { useState } from "react"
-
-// Client interop for Add to Cart, variant, qty
-function AddToCartClient({
-  id,
-  name,
-  price,
-  img,
-  variantOptions,
-}: {
-  id: string
-  name: string
-  price: number
-  img: string
-  variantOptions?: string[]
-}) {
-  "use client"
-  const { addItem } = useCart()
-  const [variant, setVariant] = useState<string | undefined>(variantOptions?.[0])
-  const [qty, setQty] = useState(1)
-
-  function onAdd() {
-    addItem({ id, name, price, img, variant }, qty)
-  }
-
-  return (
-    <div className="space-y-3">
-      {variantOptions && variantOptions.length > 0 && (
-        <div className="flex flex-col gap-1">
-          <label htmlFor="variant" className="text-sm font-medium">
-            Variant
-          </label>
-          <select
-            id="variant"
-            value={variant}
-            onChange={(e) => setVariant(e.target.value)}
-            className="rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
-          >
-            {variantOptions.map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-
-      <div className="flex items-center gap-2">
-        <label htmlFor="qty" className="sr-only">
-          Quantity
-        </label>
-        <input
-          id="qty"
-          type="number"
-          min={1}
-          value={qty}
-          onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))}
-          className="w-20 rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
-        />
-        <Button onClick={onAdd} className="bg-primary text-primary-foreground hover:opacity-90">
-          Add to Cart
-        </Button>
-      </div>
-    </div>
-  )
-}
 
 type PageProps = { params: { id: string } }
 
@@ -117,9 +50,6 @@ export default function ProductPage({ params }: PageProps) {
           <p className="text-sm leading-relaxed text-muted-foreground">{product.description}</p>
 
           {/* Add to Cart */}
-          {/* Using a small client sub-component to manage variant/qty state */}
-          {/* This keeps the page as an RSC and avoids useEffect fetching */}
-          {/* eslint-disable-next-line react/jsx-pascal-case */}
           <AddToCartClient
             id={product.id}
             name={product.name}

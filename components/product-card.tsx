@@ -47,13 +47,13 @@ export function ProductCard({ product }: { product: Product }) {
         <Link href={`/product/${id}`} className="block">
           <CardTitle className="line-clamp-2 text-base hover:underline">{name}</CardTitle>
         </Link>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col xs:flex-row items-start xs:items-center justify-between gap-2">
           <p aria-label={`Price ${formatCurrency(price)}`} className="font-medium">
             {formatCurrency(price)}
           </p>
           <Button
             size="sm"
-            className="bg-primary text-primary-foreground hover:opacity-90"
+            className="bg-primary text-primary-foreground hover:opacity-90 w-full xs:w-auto"
             aria-label={`Add ${name} to cart`}
             onClick={onAdd}
           >

@@ -10,11 +10,11 @@ export type Order = {
 }
 
 export const ORDERS: Order[] = [
-  { id: "PV-1001", customer: "Aarav Sharma", date: "2025-08-28T10:00:00Z", items: 3, total: 24.47, status: "Pending" },
-  { id: "PV-1002", customer: "Isha Patel", date: "2025-08-27T15:20:00Z", items: 2, total: 17.98, status: "Processing" },
-  { id: "PV-1003", customer: "Rahul Singh", date: "2025-08-26T09:12:00Z", items: 5, total: 49.95, status: "Shipped" },
-  { id: "PV-1004", customer: "Neha Gupta", date: "2025-08-25T19:35:00Z", items: 1, total: 12.99, status: "Delivered" },
-  { id: "PV-1005", customer: "Karan Mehta", date: "2025-08-24T08:50:00Z", items: 4, total: 31.46, status: "Cancelled" },
+  { id: "PV-1001", customer: "Aarav Sharma", date: "2025-08-28T10:00:00Z", items: 3, total: 1997, status: "Pending" },
+  { id: "PV-1002", customer: "Isha Patel", date: "2025-08-27T15:20:00Z", items: 2, total: 1499, status: "Processing" },
+  { id: "PV-1003", customer: "Rahul Singh", date: "2025-08-26T09:12:00Z", items: 5, total: 3999, status: "Shipped" },
+  { id: "PV-1004", customer: "Neha Gupta", date: "2025-08-25T19:35:00Z", items: 1, total: 999, status: "Delivered" },
+  { id: "PV-1005", customer: "Karan Mehta", date: "2025-08-24T08:50:00Z", items: 4, total: 2598, status: "Cancelled" },
 ]
 
 export function getRecentOrders(limit = 5) {

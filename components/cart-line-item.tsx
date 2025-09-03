@@ -2,6 +2,7 @@
 
 import { useCart, type CartItem } from "@/hooks/use-cart"
 import { Button } from "@/components/ui/button"
+import { formatCurrency } from "@/lib/currency"
 
 export function CartLineItem({ item }: { item: CartItem }) {
   const { setQuantity, removeItem } = useCart()
@@ -19,7 +20,7 @@ export function CartLineItem({ item }: { item: CartItem }) {
             <p className="truncate text-sm font-medium">{item.name}</p>
             {item.variant && <p className="text-xs text-muted-foreground">Variant: {item.variant}</p>}
           </div>
-          <p className="shrink-0 text-sm font-semibold">${(item.price * item.qty).toFixed(2)}</p>
+          <p className="shrink-0 text-sm font-semibold">{formatCurrency(item.price * item.qty)}</p>
         </div>
         <div className="mt-2 flex items-center gap-2">
           <label className="sr-only" htmlFor={`qty-${item.id}-${item.variant ?? "default"}`}>

@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import "./globals.css"
 import { SiteHeader } from "@/components/site-header"
+import { Footer } from "@/components/footer"
 
 export const metadata: Metadata = {
   title: "PartyVilla — Gifts & Party Supplies",
@@ -31,9 +32,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${dmSans.variable} antialiased`}>
-      <body className="font-sans">
+      <body className="font-sans min-h-screen flex flex-col">
         <SiteHeader />
-        <Suspense fallback={null}>{children}</Suspense>
+        <div className="flex-grow">
+          <Suspense fallback={null}>{children}</Suspense>
+        </div>
+        <Footer />
         <Analytics />
       </body>
     </html>

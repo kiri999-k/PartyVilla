@@ -1,6 +1,9 @@
 "use client"
 
+import { useEffect } from "react"
 import useSWR from "swr"
+
+import { PRODUCTS } from "@/lib/mock-data"
 
 const CART_KEY = "partyvilla_cart"
 
@@ -38,8 +41,21 @@ export function useCart() {
   })
 
   const items = data ?? []
-  const count = items.reduce((n, it) => n + (it.qty || 0), 0)
-  const subtotal = items.reduce((s, it) => s + it.price * it.qty, 0)
+  // Sync cart items with current product prices
+  const syncedItems = items.map((i: CartItem) => {
+    const product = PRODUCTS.find((p) => p.id === i.id)
+    return product ? { ...i, price: product.price } : i
+  })
+
+  useEffect(() => {
+    if (JSON.stringify(syncedItems) !== JSON.stringify(items)) {
+      setCart(syncedItems)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items])
+
+  const count = syncedItems.reduce((n: number, it: CartItem) => n + (it.qty || 0), 0)
+  const subtotal = syncedItems.reduce((s: number, it: CartItem) => s + it.price * it.qty, 0)
 
   function setCart(next: CartItem[]) {
     writeCart(next)
@@ -47,7 +63,7 @@ export function useCart() {
   }
 
   function addItem(newItem: Omit<CartItem, "qty">, qty = 1) {
-    const next = [...items]
+    const next = [...syncedItems]
     const idx = next.findIndex((i) => i.id === newItem.id && i.variant === newItem.variant)
     if (idx >= 0) next[idx] = { ...next[idx], qty: next[idx].qty + qty }
     else next.push({ ...newItem, qty })
@@ -55,12 +71,12 @@ export function useCart() {
   }
 
   function removeItem(id: string, variant?: string) {
-    const next = items.filter((i) => !(i.id === id && i.variant === variant))
+    const next = syncedItems.filter((i: CartItem) => !(i.id === id && i.variant === variant))
     setCart(next)
   }
 
   function setQuantity(id: string, qty: number, variant?: string) {
-    const next = items.map((i) => (i.id === id && i.variant === variant ? { ...i, qty } : i)).filter((i) => i.qty > 0)
+    const next = syncedItems.map((i: CartItem) => (i.id === id && i.variant === variant ? { ...i, qty } : i)).filter((i: CartItem) => i.qty > 0)
     setCart(next)
   }
 
@@ -68,5 +84,5 @@ export function useCart() {
     setCart([])
   }
 
-  return { items, count, subtotal, addItem, removeItem, setQuantity, clear }
+  return { items: syncedItems, count, subtotal, addItem, removeItem, setQuantity, clear }
 }

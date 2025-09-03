@@ -26,7 +26,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "1",
     name: "Gold Number Candle",
-    price: 4.99,
+    price: 399,
     img: "/gold-number-candle.png",
     imgAlt: "Gold number candle",
     category: "birthday-essentials",
@@ -38,7 +38,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "2",
     name: "Pastel Balloon Pack",
-    price: 9.99,
+    price: 799,
     img: "/pastel-balloons-pack.png",
     imgAlt: "Pastel balloons pack",
     category: "balloons",
@@ -50,7 +50,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "3",
     name: "Happy Birthday Banner",
-    price: 7.49,
+    price: 599,
     img: "/happy-birthday-banner.png",
     imgAlt: "Happy birthday banner",
     category: "decorations",
@@ -61,7 +61,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "4",
     name: "Confetti Popper Set",
-    price: 5.99,
+    price: 499,
     img: "/confetti-poppers.png",
     imgAlt: "Confetti poppers",
     category: "decorations",
@@ -72,7 +72,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "5",
     name: "Party Hat Set",
-    price: 6.49,
+    price: 349,
     img: "/party-hats-set.png",
     imgAlt: "Party hats",
     category: "birthday-essentials",
@@ -83,7 +83,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "6",
     name: "LED String Lights",
-    price: 12.99,
+    price: 999,
     img: "/led-string-lights.png",
     imgAlt: "LED string lights",
     category: "decorations",
